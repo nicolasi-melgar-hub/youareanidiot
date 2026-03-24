@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>You are an idiot</title>
+<style>
+    body {
+        margin: 0;
+        overflow: hidden;
+        font-family: Arial, sans-serif;
+        animation: flash 0.25s infinite;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        text-align: center;
+    }
+
+    @keyframes flash {
+        0% { background: black; color: white; }
+        50% { background: white; color: black; }
+        100% { background: black; color: white; }
+    }
+
+    .content {
+        font-size: 50px;
+        font-weight: bold;
+    }
+</style>
+</head>
+<body onclick="activarTodo()">
+
+<div class="content">
+YOU ARE AN IDIOT<br>
+☺ ☺ ☺
+</div>
+
+<audio id="audio" loop>
+    <source src="index.mp3" type="audio/mp3">
+</audio>
+
+<script>
+let totalVentanas = 0;
+const maxVentanas = 36;
+const porClick = 6;
+
+function activarTodo() {
+    document.getElementById("audio").play();
+
+    let abiertas = 0;
+
+    for (let i = 0; i < porClick; i++) {
+        if (totalVentanas >= maxVentanas) break;
+
+        let nueva = window.open(
+            "",
+            "_blank",
+            "width=300,height=200,left=" + (Math.random()*500) + ",top=" + (Math.random()*400)
+        );
+
+        if (!nueva) break; // bloqueador
+
+        // FORZAR tamaño
+        nueva.resizeTo(300, 200);
+
+        nueva.document.write(`
+            <html>
+            <head>
+            <title>Troll</title>
+            <style>
+                body {
+                    margin: 0;
+                    font-family: Arial;
+                    animation: flash 0.25s infinite;
+                    display: flex;
+                    justify-content: center;
+                    align-items: center;
+                    height: 100vh;
+                    text-align: center;
+                }
+
+                @keyframes flash {
+                    0% { background: black; color: white; }
+                    50% { background: white; color: black; }
+                    100% { background: black; color: white; }
+                }
+
+                .content {
+                    font-size: 18px;
+                    font-weight: bold;
+                }
+            </style>
+            </head>
+            <body>
+                <div class="content">
+                    YOU ARE AN IDIOT<br>
+                    ☺ ☺ ☺
+                </div>
+
+                <script>
+                    let dx = (Math.random() * 8 + 2) * (Math.random() < 0.5 ? -1 : 1);
+                    let dy = (Math.random() * 8 + 2) * (Math.random() < 0.5 ? -1 : 1);
+
+                    function mover() {
+                        try {
+                            window.moveBy(dx, dy);
+
+                            if (window.screenX <= 0 || 
+                                window.screenX + window.outerWidth >= screen.availWidth) {
+                                dx *= -1;
+                            }
+
+                            if (window.screenY <= 0 || 
+                                window.screenY + window.outerHeight >= screen.availHeight) {
+                                dy *= -1;
+                            }
+                        } catch(e) {}
+                    }
+
+                    setInterval(mover, 20);
+                <\/script>
+
+            </body>
+            </html>
+        `);
+
+        abiertas++;
+        totalVentanas++;
+    }
+}
+</script>
+
+</body>
+</html>
